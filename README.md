@@ -10,7 +10,7 @@ The desktop image is a concept with sample conversations. The Files, Chrome and 
 
 [See the Herdr recipe and preview](herdr/bluebird/RECIPE.md) · [Browse the ready-to-copy files](herdr/bluebird/)
 
-The standalone layout works without the desktop installer. Copy the layout, pane mod **and both themes** as described in the recipe. The community folder is on the main branch, separate from the original v1.0.0 archive.
+The standalone layout works without the desktop installer. Copy the layout, pane mod **and both themes** as described in the recipe. The pane header includes the Bluebird pixel bird, so Codex, Claude Code and OpenCode panes share the same status-aware companion. The community folder is on the main branch, separate from the original v1.0.0 archive.
 
 ## Try one piece
 
@@ -33,7 +33,7 @@ python3 bluebird.py install wallpapers gtk terminal
 - **gtk** styles GTK 4 and Files, plus GTK 3 with Night initially selected. Reopen apps to refresh. GTK 4 follows system appearance. Some sandboxed apps ignore user styles. Existing gtk.css files are left intact. To merge manually, keep ubuntu/ together and import its gtk4.css from your GTK 4 stylesheet using an absolute file URI. Use day.css or night.css for GTK 3.
 - **terminal** adds the Bluebird palette to Ptyxis. Choose it under profile colors, then choose system appearance.
 - **opencode** installs the palette and local TUI plugin for OpenCode 1.19.6. Restart the client. If you already have tui.json or tui.jsonc, copy bluebird-temple.json into your OpenCode themes folder. Set the theme field to bluebird-temple and add the absolute file URI of bluebird.tsx to the plugin array in your TUI configuration. Keep provider settings separate. Other major versions may use different theme formats.
-- **herdr** builds a layout from your installed Herdr 0.1.21 main layout and sheet-pane mod. Run Herdr once before installing. Switch with `herdr-app do layout.switch --name bluebird`. Use Ctrl+Shift+B to toggle the sidebar. Your terminals and splits stay yours. To reproduce the concept, arrange three panes with a wider center column. If your version has different header code, choose **herdr-colors** alone and select a Bluebird theme in Settings.
+- **herdr** builds a layout from your installed Herdr 0.1.21 main layout and installs Bluebird's pane header with the bird companion. Run Herdr once before installing. Switch with `herdr-app do layout.switch --name bluebird`. Use Ctrl+Shift+B to toggle the sidebar. Your terminals and splits stay yours. To reproduce the concept, arrange three panes with a wider center column. If your version has different header code, choose **herdr-colors** alone and select a Bluebird theme in Settings.
 
 ```sh
 python3 bluebird.py preview opencode herdr

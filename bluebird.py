@@ -44,26 +44,9 @@ def herdr():
         for child in n.get('children', []):
             visit(child)
     visit(layout)
-    js = (base/'mods/sheet-pane/main.js').read_text()
-    changes = {
-        'View, div, svg, image }': 'View, div, svg, image, Background, PathBuilder }',
-        'const background = p.program_background;': '''const background = p.focused ? "#1753bc" : null;
-    const night = base.background.toLowerCase().startsWith("#081838");
-    const shades = p.focused ? ["#337ef1","#103daf"] : night ? ["#284f80","#15335a"] : ["#ffffff","#c4def7"];
-    const rect = PathBuilder.fill().move_to("0%", "0%").line_to("100%", "0%").line_to("100%", "100%").line_to("0%", "100%").close().build();''',
-        '.when(!background, el => el.bg(t.background))': '.relative().child(globalThis.window.paint_path(rect, Background.linear_gradient(180, shades[0], shades[1])).absolute().top(0).left(0).size_full())',
-        '.text_size(12.5)': '.text_size(14)',
-        '.child(name))': '''.child(name))
-      .child(div().flex_none().rounded(5).px(5).bg(p.focused ? "#092e87" : t.chrome).text_color(p.focused ? "#ffffff" : t.foreground).text_size(12).child(p.terminal))''',
-        '.when(st === "working",': '''.when(!this.hovered && !p.zoomed && st !== "blocked", el => el.child(div().text_size(12).text_color(p.focused ? "#ffffff" : t.muted).child(p.focused ? "Focused" : st || "")))
-      .when(st === "working",'''
-    }
-    for old,new in changes.items():
-        if js.count(old) != 1:
-            raise SystemExit('Herdr header differs from 0.1.21. Install the colors with herdr-colors instead.')
-        js = js.replace(old,new)
-    add(base/'mods/bluebird-pane/main.js',js)
-    add(base/'mods/bluebird-pane/mod.json','{"place":"none","title":"Bluebird pane"}')
+    # Ship the reviewed Bluebird pane source, including its bird, instead of
+    # rewriting whichever sheet-pane version happens to be installed.
+    bundle('herdr/bluebird/mods/bluebird-pane', base/'mods/bluebird-pane')
     add(base/'layouts/bluebird.json',json.dumps(layout, indent=2))
 
 

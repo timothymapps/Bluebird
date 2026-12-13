@@ -1,6 +1,6 @@
 // Adapted from Herdr sheet-pane 0.1.21 (Apache-2.0). Bluebird adds gradients, status labels and terminal addresses.
 import { View, div, svg, image, Background, PathBuilder } from "gpui-kit";
-import { h_flex } from "gpui-base";
+import { h_flex, v_flex } from "gpui-base";
 import { panes, props, run, theme, home } from "herdr";
 
 function icon(p, size, color) {
@@ -32,6 +32,76 @@ function programInk(theme, background) {
     ...theme, foreground, muted: foreground, dim: mix(0.78), hover: mix(0.12),
     accent: foreground, working: foreground, blocked: foreground, done: foreground,
   };
+}
+
+// Bluebird bird: a 16x8 pixel bird from the OpenCode glyph (opencode/bluebird.tsx), with a white eye.
+// Motion is native loop() only: no timers, no network. Status drives the motion (see birdMotion).
+const BIRD_PX = 2;
+// b = body, k = beak, w = eye, f = feet, . = empty
+const BIRD_BASE = [
+  "..b.......bbbb..",
+  "...b.....bbb.bb.",
+  "..bbb...bbbwbbkk",
+  "...bbbbbbbbbbb..",
+  "....########....",
+  ".....######.....",
+  "......f..f......",
+  "................",
+];
+// Wing down: the wingtip drops for the lower stroke of the flap.
+const BIRD_FLAP = [
+  "................",
+  "..b.....bbb.bb..",
+  "..bbb...bbbwbbkk",
+  "...bbbbbbbbbbb..",
+  "....########....",
+  ".....######.....",
+  "......f..f......",
+  "................",
+];
+const BIRD_BEAK = "#b8702a";
+const BIRD_EYE = "#ffffff";
+
+// working: wingbeat. blocked: raised one pixel, waiting for the person. done: raised two pixels.
+// Everything else (idle, shells, no status): slow bob.
+function birdMotion(status) {
+  if (status === "working") return "flap";
+  if (status === "blocked") return "lift";
+  if (status === "done") return "hop";
+  return "bob";
+}
+
+function birdPixel(ch, body) {
+  const cell = div().w(BIRD_PX).h(BIRD_PX);
+  if (ch === ".") return cell;
+  return cell.bg(ch === "k" ? BIRD_BEAK : ch === "w" ? BIRD_EYE : body);
+}
+
+function birdFrame(rows, body) {
+  return v_flex().gap(0).children(
+    rows.map((row) => h_flex().gap(0).children([...row].map((ch) => birdPixel(ch, body))))
+  );
+}
+
+function bird(status, body) {
+  const width = 16 * BIRD_PX;
+  const height = 8 * BIRD_PX;
+  const motion = birdMotion(status);
+  if (motion === "flap") {
+    return div().flex_none().relative().w(width).h(height).children([
+      div().absolute().top(0).left(0).loop("opacity", { from: 1, to: 0, period: 500 }).child(birdFrame(BIRD_BASE, body)),
+      div().absolute().top(0).left(0).loop("opacity", { from: 0, to: 1, period: 500 }).child(birdFrame(BIRD_FLAP, body)),
+    ]);
+  }
+  if (motion === "bob") {
+    return div().flex_none().relative().w(width).h(height).child(
+      div().absolute().top(0).left(0).loop("top", { from: 0, to: BIRD_PX / 2, period: 2400 }).child(birdFrame(BIRD_BASE, body))
+    );
+  }
+  const offset = motion === "lift" ? -BIRD_PX / 2 : -BIRD_PX;
+  return div().flex_none().relative().w(width).h(height).child(
+    div().absolute().top(offset).left(0).child(birdFrame(BIRD_BASE, body))
+  );
 }
 
 export default class Pane extends View {
@@ -77,6 +147,7 @@ export default class Pane extends View {
       .text_size(14)
       .on_hover((hovered, cx) => { this.hovered = hovered; cx.notify(); })
       .on_click(() => run("pane.focus", { pane }))
+      .child(bird(st, p.focused ? t.foreground : base.accent))
       .when(Boolean(pic), (el) => el.child(div().flex_none().opacity(p.focused || background ? 1 : 0.6).child(pic)))
       .child(div().flex_none().truncate().max_w(260).font_medium().text_color(p.focused ? t.foreground : t.muted).child(name))
       .child(div().flex_none().rounded(5).px(5).bg(p.focused ? "#092e87" : t.chrome).text_color(p.focused ? "#ffffff" : t.foreground).text_size(12).child(p.terminal))
