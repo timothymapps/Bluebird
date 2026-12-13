@@ -6,6 +6,12 @@ A day and night desktop kit for Ubuntu. Bluebird combines bright terminal colors
 
 The desktop image is a concept with sample conversations. The Files, Chrome and OpenCode previews show the running apps. Your layout, fonts and window decorations will vary.
 
+## Herdr community layout
+
+[See the Herdr recipe and preview](herdr/bluebird/RECIPE.md) · [Browse the ready-to-copy files](herdr/bluebird/)
+
+The standalone layout works without the desktop installer. Copy the layout, pane mod **and both themes** as described in the recipe. The community folder is on the main branch, separate from the original v1.0.0 archive.
+
 ## Try one piece
 
 - **Wallpaper** — open [Lagoon Day](wallpapers/Day.png) or [Lagoon Night](wallpapers/Night.png) and choose Set as Background. The SVG sources are included.
