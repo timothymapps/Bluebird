@@ -1,0 +1,26 @@
+@define-color accent_bg_color #1659c5;
+@define-color accent_fg_color #ffffff;
+@define-color accent_color #81eaff;
+@define-color window_bg_color #0e1c38;
+@define-color window_fg_color #e1eeff;
+@define-color view_bg_color #081838;
+@define-color view_fg_color #e1eeff;
+@define-color headerbar_bg_color #163563;
+@define-color headerbar_fg_color #f3fbff;
+@define-color sidebar_bg_color #12294b;
+@define-color sidebar_fg_color #d5eaff;
+headerbar, .titlebar:not(headerbar) {
+  background-image: linear-gradient(to bottom, #294f80, #122d55);
+  color: #f0f8ff;
+  border-bottom: 1px solid #4775a3;
+}
+headerbar button:hover { background-color: rgba(116,213,255,0.16); }
+selection { background-color: #1e57b4; color: white; }
+@define-color theme_bg_color #0e1c38;
+@define-color theme_fg_color #e1eeff;
+@define-color theme_base_color #081838;
+@define-color theme_text_color #e1eeff;
+@define-color theme_selected_bg_color #1659c5;
+@define-color theme_selected_fg_color #ffffff;
+window.background, menubar, toolbar {background-color: @theme_bg_color; color: @theme_fg_color;}
+.sidebar {background-color: @sidebar_bg_color; color: @sidebar_fg_color;}

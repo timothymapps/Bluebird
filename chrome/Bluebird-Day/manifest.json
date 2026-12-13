@@ -1,0 +1,97 @@
+{
+  "manifest_version": 3,
+  "name": "Bluebird Day",
+  "version": "1.0.1",
+  "description": "Lagoon wallpaper and Bluebird Day colors for tabs, toolbar, bookmarks and address bar.",
+  "theme": {
+    "colors": {
+      "frame": [
+        151,
+        207,
+        255
+      ],
+      "frame_inactive": [
+        228,
+        242,
+        255
+      ],
+      "toolbar": [
+        219,
+        239,
+        255
+      ],
+      "tab_text": [
+        0,
+        18,
+        50
+      ],
+      "tab_background_text": [
+        6,
+        37,
+        79
+      ],
+      "tab_background_text_inactive": [
+        66,
+        97,
+        133
+      ],
+      "bookmark_text": [
+        16,
+        45,
+        91
+      ],
+      "omnibox_background": [
+        255,
+        255,
+        255
+      ],
+      "omnibox_text": [
+        0,
+        8,
+        29
+      ],
+      "ntp_background": [
+        255,
+        254,
+        246
+      ],
+      "ntp_text": [
+        16,
+        45,
+        91
+      ],
+      "ntp_link": [
+        18,
+        62,
+        196
+      ],
+      "button_background": [
+        237,
+        247,
+        255
+      ],
+      "toolbar_button_icon": [
+        18,
+        62,
+        196
+      ],
+      "tab_background": [
+        151,
+        207,
+        255
+      ],
+      "tab_background_inactive": [
+        228,
+        242,
+        255
+      ]
+    },
+    "images": {
+      "theme_ntp_background": "lagoon.png"
+    },
+    "properties": {
+      "ntp_background_alignment": "center bottom",
+      "ntp_background_repeat": "no-repeat"
+    }
+  }
+}

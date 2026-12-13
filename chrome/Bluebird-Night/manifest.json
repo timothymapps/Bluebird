@@ -1,0 +1,97 @@
+{
+  "manifest_version": 3,
+  "name": "Bluebird Night",
+  "version": "1.0.1",
+  "description": "Lagoon wallpaper and Bluebird Night colors for tabs, toolbar, bookmarks and address bar.",
+  "theme": {
+    "colors": {
+      "frame": [
+        16,
+        45,
+        87
+      ],
+      "frame_inactive": [
+        11,
+        33,
+        70
+      ],
+      "toolbar": [
+        32,
+        62,
+        107
+      ],
+      "tab_text": [
+        220,
+        234,
+        255
+      ],
+      "tab_background_text": [
+        195,
+        218,
+        248
+      ],
+      "tab_background_text_inactive": [
+        158,
+        187,
+        225
+      ],
+      "bookmark_text": [
+        220,
+        234,
+        255
+      ],
+      "omnibox_background": [
+        8,
+        24,
+        56
+      ],
+      "omnibox_text": [
+        220,
+        234,
+        255
+      ],
+      "ntp_background": [
+        8,
+        24,
+        56
+      ],
+      "ntp_text": [
+        220,
+        234,
+        255
+      ],
+      "ntp_link": [
+        125,
+        249,
+        255
+      ],
+      "button_background": [
+        19,
+        41,
+        81
+      ],
+      "toolbar_button_icon": [
+        125,
+        249,
+        255
+      ],
+      "tab_background": [
+        16,
+        45,
+        87
+      ],
+      "tab_background_inactive": [
+        11,
+        33,
+        70
+      ]
+    },
+    "images": {
+      "theme_ntp_background": "lagoon.png"
+    },
+    "properties": {
+      "ntp_background_alignment": "center bottom",
+      "ntp_background_repeat": "no-repeat"
+    }
+  }
+}

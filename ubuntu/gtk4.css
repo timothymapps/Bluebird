@@ -1,0 +1,132 @@
+@media (prefers-color-scheme: light) {
+:root {
+  --accent-bg-color: #1659c5;
+  --accent-fg-color: #ffffff;
+  --accent-color: #123ec4;
+  --window-bg-color: #f5faff;
+  --window-fg-color: #102d5b;
+  --view-bg-color: #fffef6;
+  --view-fg-color: #102d5b;
+  --headerbar-bg-color: #cceaff;
+  --headerbar-fg-color: #102d5b;
+  --sidebar-bg-color: #e2f3ff;
+  --sidebar-fg-color: #183966;
+  --card-bg-color: #f2f9ff;
+  --card-fg-color: #102d5b;
+  --popover-bg-color: #f2f9ff;
+  --popover-fg-color: #102d5b;
+  --dialog-bg-color: #f2f9ff;
+  --dialog-fg-color: #102d5b;
+  --secondary-sidebar-bg-color: #f2f9ff;
+  --secondary-sidebar-fg-color: #102d5b;
+  --headerbar-backdrop-color: #cceaff;
+  --sidebar-backdrop-color: #e2f3ff;
+}
+headerbar, .titlebar:not(headerbar) {
+  background-image: linear-gradient(to bottom, #ffffff, #c4def7);
+  color: #102d5b;
+  border-bottom: 1px solid #84acd6;
+}
+headerbar button:hover { background-color: rgba(116,213,255,0.16); }
+selection { background-color: #1e57b4; color: white; }
+
+.nautilus-window .view, .nautilus-window listview, .nautilus-window gridview { background-color: var(--view-bg-color); color: var(--view-fg-color); }
+.nautilus-window .navigation-sidebar { background-color: var(--sidebar-bg-color); color: var(--sidebar-fg-color); }
+.nautilus-window .view:selected, .nautilus-window row:selected {background-color: var(--accent-bg-color);color: white;}
+}
+@media (prefers-color-scheme: dark) {
+:root {
+  --accent-bg-color: #1659c5;
+  --accent-fg-color: #ffffff;
+  --accent-color: #81eaff;
+  --window-bg-color: #0e1c38;
+  --window-fg-color: #e1eeff;
+  --view-bg-color: #081838;
+  --view-fg-color: #e1eeff;
+  --headerbar-bg-color: #163563;
+  --headerbar-fg-color: #f3fbff;
+  --sidebar-bg-color: #12294b;
+  --sidebar-fg-color: #d5eaff;
+  --card-bg-color: #142d51;
+  --card-fg-color: #e1eeff;
+  --popover-bg-color: #142d51;
+  --popover-fg-color: #e1eeff;
+  --dialog-bg-color: #142d51;
+  --dialog-fg-color: #e1eeff;
+  --secondary-sidebar-bg-color: #142d51;
+  --secondary-sidebar-fg-color: #e1eeff;
+  --headerbar-backdrop-color: #163563;
+  --sidebar-backdrop-color: #12294b;
+}
+headerbar, .titlebar:not(headerbar) {
+  background-image: linear-gradient(to bottom, #294f80, #122d55);
+  color: #f0f8ff;
+  border-bottom: 1px solid #4775a3;
+}
+headerbar button:hover { background-color: rgba(116,213,255,0.16); }
+selection { background-color: #1e57b4; color: white; }
+
+.nautilus-window .view, .nautilus-window listview, .nautilus-window gridview { background-color: var(--view-bg-color); color: var(--view-fg-color); }
+.nautilus-window .navigation-sidebar { background-color: var(--sidebar-bg-color); color: var(--sidebar-fg-color); }
+.nautilus-window .view:selected, .nautilus-window row:selected {background-color: var(--accent-bg-color);color: white;}
+}
+/* Bluebird • Files */
+.nautilus-pathbar {
+  background: #001580;
+  color: #ffffff;
+  border-radius: 2px;
+  box-shadow: inset 0 0 0 1px #6aaeff;
+}
+.nautilus-path-button, .nautilus-pathbar label, .nautilus-grid-view .icon-ui-labels-box label,
+.nautilus-list-view .nautilus-view-cell label {
+  font-family: "DejaVu Sans Mono", monospace;
+  font-size: 13px;
+}
+.nautilus-pathbar .nautilus-path-button label,
+.nautilus-pathbar .nautilus-path-button image { color: #ffffff; opacity: 1; }
+.nautilus-pathbar .nautilus-path-button {border-radius: 1px; }
+.nautilus-pathbar .nautilus-path-button:hover { background-color: #123ec4; }
+.nautilus-pathbar .nautilus-path-button.current-dir {
+  padding-left: 32px;
+  padding-right: 9px;
+  background: #123fc4 url("pixel-folder.svg") no-repeat 6px center;
+  box-shadow: inset 0 -2px #62ffff;
+}
+.nautilus-pathbar .nautilus-path-button.current-dir label { color: #ffff82; font-weight: bold; }
+.nautilus-grid-view gridview > child { border-radius: 2px; }
+.nautilus-grid-view gridview > child:selected, .nautilus-list-view columnview > listview > row:selected {
+  background-color: #103cc2; color: white; box-shadow: inset 0 0 0 1px #66ffff;
+}
+.nautilus-grid-view gridview > child:selected label, .nautilus-list-view columnview > listview > row:selected label { color: #ffff91; }
+.nautilus-window headerbar {
+  background-image: linear-gradient(to bottom, #345fea, #082da7 52%, #092799);
+  border-bottom: 2px solid #63ebff; color: white;
+}
+.nautilus-window headerbar label {font-family: "DejaVu Sans Mono", monospace;}
+.nautilus-window .navigation-sidebar label {font-family: "DejaVu Sans Mono", monospace;font-size:13px;}
+.nautilus-grid-view .icon-ui-labels-box label { font-size: 12px; letter-spacing: -0.65px; }
+.nautilus-window headerbar .nautilus-pathbar .nautilus-path-button.current-dir label {color:#ffff77;}
+.nautilus-window .navigation-sidebar image {color: var(--accent-color);}
+.nautilus-window .navigation-sidebar row:selected image {color: #ffff77;}
+
+/* Pixel tiles keep the real location symbols even if bookmarks move. */
+.nautilus-window .navigation-sidebar row {
+  border-radius: 1px;
+  margin-top: 1px;
+  margin-bottom: 1px;
+}
+.nautilus-window .navigation-sidebar row .sidebar-revealer > box > image:first-child {
+  background: url("pixel-tile.svg") no-repeat center;
+  min-width: 26px;
+  min-height: 26px;
+  color: #e8fdff;
+}
+.nautilus-window .navigation-sidebar row.row-bookmark .sidebar-revealer > box > image:first-child {color:#fff78c;}
+.nautilus-window .navigation-sidebar row:selected {
+  background: #103abe url("pixel-caret.svg") no-repeat 3px center;
+  box-shadow: inset 0 0 0 1px #64ecff;
+  color: white;
+}
+.nautilus-window .navigation-sidebar row:selected label { color:#ffff8a; font-weight:bold; }
+.nautilus-window .navigation-sidebar row:hover:not(:selected) { box-shadow: inset 3px 0 var(--accent-color); }
+.nautilus-window .navigation-sidebar { border-right: 2px solid #2954bf; }

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2560" height="1600" viewBox="0 0 1440 900">
+<defs>
+<linearGradient id="hill" x2=".2" y2="1"><stop stop-color="#eeff7a"/><stop offset=".33" stop-color="#41d683"/><stop offset="1" stop-color="#26974d"/></linearGradient>
+<linearGradient id="wave" x2=".4" y2="1"><stop stop-color="#c5ffff"/><stop offset=".52" stop-color="#15d7ef"/><stop offset="1" stop-color="#0068cc"/></linearGradient>
+<radialGradient id="orb" cx=".42" cy=".35" r=".65"><stop stop-color="#fff" stop-opacity=".05"/><stop offset=".72" stop-color="#fff" stop-opacity=".17"/><stop offset=".93" stop-color="#9afaff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity=".9"/></radialGradient>
+<g id="bubble"><circle r="50" fill="url(#orb)" stroke="white"/><ellipse rx="19" ry="7" transform="translate(-16 -31) rotate(-29)" fill="white" opacity=".85"/></g>
+<linearGradient id="sky" x2="0" y2="1"><stop offset="0" stop-color="#021038"/><stop offset="0.32" stop-color="#123187"/><stop offset="0.65" stop-color="#157f90"/><stop offset="1" stop-color="#062557"/></linearGradient><radialGradient id="halo"><stop stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><rect width="1440" height="900" fill="url(#sky)"/><circle cx="1152" cy="225" r="320" fill="url(#halo)" opacity=".24"/>
+<path fill="url(#hill)" d="M0 522Q420 820 960 570T1500 440V900H0Z"/>
+<path fill="url(#wave)" d="M0 620 Q380 580 779 770T1500 603V900H0Z"/>
+<path fill="url(#hill)" d="M0 715Q260 660 720 900H0Z"/>
+<g fill="none" stroke="#fff" opacity=".65"><path stroke-width="4" d="M-10 621Q670 1060 1460 694"/><path d="M0 594Q710 1100 1460 660"/><path stroke-width="20" opacity=".32" d="M0 608Q640 1100 1460 672"/><path d="M-10 328Q300 -60 850 55"/><path stroke-width="6" opacity=".45" d="M-10 344Q300 -60 850 55"/></g>
+<use href="#bubble" transform="translate(92 139) scale(1.12)"/><use href="#bubble" transform="translate(178 74) scale(.37)"/><use href="#bubble" transform="translate(1395 567) scale(.78)"/><use href="#bubble" transform="translate(1262 836) scale(.58)"/><use href="#bubble" transform="translate(1317 860) scale(.22)"/>
+<rect width="1440" height="900" fill="#001248" opacity=".38"/></svg>

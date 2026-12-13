@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A free Linux desktop theme kit with pixel art, glassy blues and day and night palettes for Ubuntu, Files, OpenCode, Herdr and Chrome."><meta property="og:image" content="https://timothymapps.github.io/Bluebird/previews/Desktop-Night.png"><title>Bluebird · A Linux desktop in two lights</title>
+<style>
+*{box-sizing:border-box}body{margin:0;--ink:#eaf5ff;--sky:#06183b;--line:#32537d;--hi:#8ef7ff;color:var(--ink);background:radial-gradient(ellipse at 80% 0%,#08499866,transparent 55%),var(--sky);font:17px/1.5 system-ui,sans-serif;min-height:100vh}
+body.day{--ink:#0d285f;--sky:#f4faff;--hi:#103fbd;--line:#9bb8df}main{max-width:1250px;margin:auto;padding:24px 5vw 60px}header,nav,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{padding-bottom:20px;border-bottom:1px solid var(--line)}header strong{font:700 22px monospace;letter-spacing:1px}header a{margin-left:auto}a{color:var(--hi);text-underline-offset:4px}button{font:inherit;font-size:15px;color:inherit;background:transparent;border:1px solid var(--line);border-radius:8px;padding:7px 13px;cursor:pointer}button:hover,button[aria-pressed=true]{background:#1749be;color:white;border-color:#7acdfa}
+h1{font-size:clamp(34px,5vw,64px);line-height:1.05;letter-spacing:-.045em;margin:38px 0 12px}p{max-width:740px;margin:12px 0 24px}figure{margin:18px 0}figure img{display:block;max-width:100%;margin:auto;max-height:76vh;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px #00173c33}figcaption{margin:14px 0;color:var(--hi);font:14px/1.5 monospace}footer{border-top:1px solid var(--line);margin-top:28px;padding-top:20px}small{font:13px monospace}svg{width:42px}
+</style>
+<main><header><svg viewBox="0 0 19 15" shape-rendering="crispEdges" aria-hidden="true"><path fill="#3877f4" d="M0 1h4v2h3v2h3V3h2V1h5v6h-2v4h-3v2H5v2H1l3-5H2V7h3L0 3Z"/><path fill="#34c9ff" d="M5 7h7v2h-2v2H6Z"/><path fill="#fff" d="M14 3h2v2h-2Z"/><path fill="#ffc725" d="M17 5h2v2h-2Z"/></svg><strong>Bluebird</strong><small>v1.0.0</small><a href="https://github.com/timothymapps/Bluebird#install-on-ubuntu">Setup guide</a></header>
+<h1>A Linux desktop in two lights</h1>
+<p>Bluebird pairs the cobalt text and pixel graphics of TempleOS with the glassy blues of Frutiger Aero. Try a wallpaper, give Files a pixel sidebar, or bring the same colors into your terminal.</p>
+<div class="row" style="margin-bottom:26px"><a style="background:#164ac1;color:#fff;padding:11px 19px;border-radius:9px;text-decoration:none;font-weight:650" href="https://github.com/timothymapps/Bluebird/releases/download/v1.0.0/Bluebird-v1.0.0.zip">Download Bluebird ↓</a><a href="https://github.com/timothymapps/Bluebird">View on GitHub</a></div>
+<nav aria-label="Preview"><button data-app="Desktop">Desktop</button><button data-app="Files">Files</button><button data-app="Chrome">Chrome</button><button data-app="OpenCode">OpenCode</button><button id="mode" style="margin-left:auto">☀ Day</button></nav>
+<figure><a id="full"><img id="preview" alt=""></a><figcaption aria-live="polite"></figcaption></figure>
+<footer><div class="row"><b>Lagoon wallpaper</b><a download href="wallpapers/Day.png">Download Day</a><a download href="wallpapers/Night.png">Download Night</a></div><p>Includes GTK styles, a Ptyxis palette, Herdr themes, and an experimental JetBrains theme. Each component can be used separately.</p></footer></main>
+<script>
+let section='Desktop',day=matchMedia('(prefers-color-scheme: light)').matches;
+const notes={Desktop:'Desktop concept · Illustrated Herdr layout with example conversations',Files:'Ubuntu Files · Day and Night sidebar comparison',Chrome:'Chrome · New Tab page in a test profile',OpenCode:'OpenCode · Terminal home screen'};
+function render(){
+const label=day?'Day':'Night';document.body.classList.toggle('day',day);
+const img=document.querySelector('img');
+img.src='previews/'+(section==='Files'?'Files-Sidebars':section+'-'+label)+'.png';
+img.alt=notes[section];document.querySelector('#full').href=img.src;
+document.querySelector('figcaption').textContent=notes[section];
+document.querySelectorAll('[data-app]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.app===section));
+const mode=document.querySelector('#mode');mode.textContent=day?'☾ Night':'☀ Day';mode.hidden=section==='Files'}
+document.querySelectorAll('[data-app]').forEach(b=>b.onclick=()=>{section=b.dataset.app;render()});
+document.querySelector('#mode').onclick=()=>{day=!day;render()};render()
+</script></html>
